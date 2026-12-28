@@ -135,7 +135,7 @@ export default function App(){
           <div key={c.label} className={`callout ${c.side} ${progress>ci/CALLOUTS.length?'on':''}`} style={{top:c.top}}>
             <div className="co-dot"></div>
             <svg width="170" height="80" viewBox="0 0 170 80">
-              <path d={c.side==='left'?'M170,40 L64,40 L20,84':'M0,40 L106,40 L150,84'} transform="translate(0,-44)"/>
+              <path d="M168,6 L120,6 L78,48"/>
             </svg>
             <div className="co-tag"><span>{c.label}</span><b>{c.value}</b></div>
           </div>))}
