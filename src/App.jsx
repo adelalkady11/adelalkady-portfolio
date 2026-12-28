@@ -131,14 +131,6 @@ export default function App(){
         <img className="hero-photo" src="/hero.png" alt="Adel Alkady"/>
         <div className="hero-role"><span>Video Editor</span><span>& Content Creator</span><span className="hero-role-sub">Software Engineer</span></div>
         <div className="hero-loc"><i></i><div>Based in Tanta, Egypt<small>Worked with international brands</small></div></div>
-        {CALLOUTS.map((c,ci)=>(
-          <div key={c.label} className={`callout ${c.side} ${progress>ci/CALLOUTS.length?'on':''}`} style={{top:c.top}}>
-            <div className="co-dot"></div>
-            <svg width="170" height="80" viewBox="0 0 170 80">
-              <path d="M168,6 L120,6 L78,48"/>
-            </svg>
-            <div className="co-tag"><span>{c.label}</span><b>{c.value}</b></div>
-          </div>))}
         <div className="marquee"><div className="marquee-track">
           {Array.from({length:4}).map((_,i)=><span key={i}>Adel Alkady — Adel Alkady —&nbsp;</span>)}
         </div></div>
@@ -233,7 +225,7 @@ export default function App(){
         <h2 className="reveal">Let's make<br/>your next reel.</h2>
         <Magnetic className="big-cta" href="https://wa.me/201154618873" target="_blank" rel="noreferrer" data-cursor="">Start on WhatsApp</Magnetic>
         <div className="contact-links">
-          <a href="https://www.instagram.com/adel_alkady2" target="_blank" rel="noreferrer">Instagram @adel_alkady2</a>
+          <a href="https://www.instagram.com/adel_alkady2" target="_blank" rel="noreferrer" className="ig-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg> Instagram @adel_alkady2</a>
           <a href="mailto:adelalkady02@gmail.com">adelalkady02@gmail.com</a>
           <a href="https://www.linkedin.com/in/adel-alkady-09b38528b" target="_blank" rel="noreferrer">LinkedIn</a>
           <a href="https://drive.google.com/drive/folders/1rvzcMxH2Mp-I3B-eLyd1Isbs3yDjm8FI" target="_blank" rel="noreferrer">All samples on Drive</a>

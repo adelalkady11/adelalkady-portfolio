@@ -207,3 +207,11 @@ main{position:relative}
 }
 .callout.left .co-dot{left:138px;right:auto;top:82px}
 .callout.right .co-dot{left:92px;right:auto;top:82px}
+
+.ig-link{display:inline-flex;align-items:center;gap:9px}
+.ig-link svg{transition:transform .3s}
+.ig-link:hover svg{transform:scale(1.18) rotate(-6deg)}
+@media(max-width:640px){
+ .hero-photo{object-fit:cover;object-position:center 12%;width:150%;height:72%;left:-25%;top:7%}
+ .hero-sticky{background:#989a9d}
+}
