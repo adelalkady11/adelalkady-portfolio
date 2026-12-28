@@ -22,7 +22,7 @@ const PROJECTS = [
 
 const CALLOUTS = [
   { at:0.16, side:'left',  top:'24%', label:'01 · Name', value:'Adel Alkady, 21' },
-  { at:0.40, side:'right', top:'34%', label:'02 · Role', value:'Video Editor & Reel Creator' },
+  { at:0.40, side:'right', top:'17%', label:'02 · Role', value:'Video Editor & Content Creator' },
   { at:0.63, side:'left',  top:'56%', label:'03 · Tools', value:'Premiere Pro · After Effects' },
   { at:0.84, side:'right', top:'62%', label:'04 · Based in', value:'Tanta, Egypt · International brands' },
 ]
@@ -52,7 +52,7 @@ function Magnetic({children,className='',...props}){
 }
 
 export default function App(){
-  const canvasRef=useRef(null), heroRef=useRef(null), workRef=useRef(null)
+  const heroRef=useRef(null), workRef=useRef(null)
   const [progress,setProgress]=useState(0)
   const [avail,setAvail]=useState(0) // 0 hidden, 1 bottom, 2 docked top
   const cardRefs=useRef([]),dockRef=useRef(null)
@@ -64,25 +64,14 @@ export default function App(){
     const tick=t=>lenis.raf(t*1000)
     gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0)
 
-    // Hero frame scrub
-    const canvas=canvasRef.current,ctx=canvas.getContext('2d')
-    const frames=[];const N=96;let loaded=0,current=-1
-    const draw=i=>{if(i===current||!frames[i]?.complete)return;current=i
-      const img=frames[i],cw=canvas.width,ch=canvas.height
-      const s=Math.max(cw/img.width,ch/img.height),w=img.width*s,h=img.height*s
-      ctx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h)}
-    const resize=()=>{canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;current=-1;draw(Math.round(progressRef.current*(N-1)))}
-    const progressRef={current:0}
-    for(let i=1;i<=N;i++){const img=new Image();img.src=`/hero-frames/frame-${String(i).padStart(3,'0')}.webp`
-      img.onload=()=>{loaded++;if(i===1)resize()};frames.push(img)}
-    addEventListener('resize',resize)
-    const heroST=ScrollTrigger.create({trigger:heroRef.current,start:'top top',end:'bottom bottom',scrub:.4,
-      onUpdate:self=>{progressRef.current=self.progress;setProgress(self.progress);draw(Math.round(self.progress*(N-1)))
-        setAvail(self.progress>=.82?1:0)}})
-    const onScroll=()=>{const heroH=heroRef.current.offsetHeight
-      setAvail(scrollY>heroH-innerHeight*.55?2:(progressRef.current>=.82?1:0))}
+    // Hero photo intro + parallax
+    gsap.fromTo('.hero-photo',{scale:1.14},{scale:1,duration:1.8,ease:'power3.out'})
+    gsap.to('.hero-photo',{yPercent:12,ease:'none',
+      scrollTrigger:{trigger:heroRef.current,start:'top top',end:'bottom top',scrub:true}})
+    const timers=CALLOUTS.map((c,i)=>setTimeout(()=>setProgress((i+1)/CALLOUTS.length),700+i*550))
+    const availTimer=setTimeout(()=>setAvail(1),1500)
+    const onScroll=()=>{setAvail(scrollY>innerHeight*.72?2:1)}
     addEventListener('scroll',onScroll,{passive:true})
-
     // Reveal animations
     gsap.utils.toArray('.reveal').forEach(el=>{
       gsap.fromTo(el,{y:56,opacity:0},{y:0,opacity:1,duration:1,ease:'power3.out',
@@ -119,7 +108,7 @@ export default function App(){
             dock.querySelector('.counter-num').textContent=String(active+1).padStart(2,'0')}}}
       raf=requestAnimationFrame(workLoop)}
     workLoop()
-    return ()=>{removeEventListener('scroll',onScroll);heroST.kill();cancelAnimationFrame(raf);removeEventListener('resize',resize);lenis.destroy();gsap.ticker.remove(tick)}
+    return ()=>{removeEventListener('scroll',onScroll);timers.forEach(clearTimeout);clearTimeout(availTimer);cancelAnimationFrame(raf);removeEventListener('resize',resize);lenis.destroy();gsap.ticker.remove(tick)}
   },[])
 
 
@@ -139,11 +128,11 @@ export default function App(){
 
     <section className="hero" id="top" ref={heroRef}>
       <div className="hero-sticky">
-        <canvas ref={canvasRef}></canvas>
+        <img className="hero-photo" src="/hero.png" alt="Adel Alkady"/>
         <div className="hero-role"><span>Video Editor</span><span>& Content Creator</span><span className="hero-role-sub">Software Engineer</span></div>
         <div className="hero-loc"><i></i><div>Based in Tanta, Egypt<small>Worked with international brands</small></div></div>
-        {CALLOUTS.map(c=>(
-          <div key={c.label} className={`callout ${c.side} ${progress>=c.at?'on':''}`} style={{top:c.top}}>
+        {CALLOUTS.map((c,ci)=>(
+          <div key={c.label} className={`callout ${c.side} ${progress>ci/CALLOUTS.length?'on':''}`} style={{top:c.top}}>
             <div className="co-dot"></div>
             <svg width="170" height="80" viewBox="0 0 170 80">
               <path d={c.side==='left'?'M170,40 L64,40 L20,84':'M0,40 L106,40 L150,84'} transform="translate(0,-44)"/>
@@ -153,7 +142,7 @@ export default function App(){
         <div className="marquee"><div className="marquee-track">
           {Array.from({length:4}).map((_,i)=><span key={i}>Adel Alkady — Adel Alkady —&nbsp;</span>)}
         </div></div>
-        <div className="scroll-hint" style={{opacity:progress>.03?0:1}}>( SCROLL )</div>
+        <div className="scroll-hint">( SCROLL )</div>
       </div>
     </section>
 

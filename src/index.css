@@ -4,7 +4,7 @@
 html{scroll-behavior:auto}
 body{font-family:Inter,system-ui,sans-serif;color:var(--ink);overflow-x:hidden;background:#e9eaeb}
 a{color:inherit;text-decoration:none}
-.fixed-bg{position:fixed;inset:0;z-index:-2;background:url('/hero-last.jpg') center/cover no-repeat}
+.fixed-bg{position:fixed;inset:0;z-index:-2;background:url('/hero.png') center/cover no-repeat}
 .fixed-veil{position:fixed;inset:0;z-index:-1;background:rgba(255,255,255,.45);backdrop-filter:blur(2px)}
 /* cursor */
 .cursor{opacity:0;position:fixed;left:0;top:0;z-index:200;width:14px;height:14px;border-radius:50%;background:#fff;mix-blend-mode:difference;
@@ -26,9 +26,9 @@ a{color:inherit;text-decoration:none}
 .nav-cta{background:var(--dark);color:#fff;border-radius:99px;padding:10px 20px;font-weight:600;font-size:14px}
 .nav-cta:hover{background:var(--blue)}
 /* hero */
-.hero{height:440vh;position:relative}
-.hero-sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--gray)}
-.hero-sticky canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero{height:100vh;position:relative}
+.hero-sticky{position:relative;height:100vh;overflow:hidden;background:var(--gray)}
+.hero-photo{position:absolute;inset:0;width:100%;height:112%;object-fit:cover;object-position:center 18%;will-change:transform}
 .hero-role{position:absolute;right:5vw;top:32%;color:#fff;font-size:clamp(17px,2vw,26px);font-weight:600;line-height:1.25;text-shadow:0 2px 18px rgba(0,0,0,.25)}
 .hero-role span{display:block}
 .hero-loc{position:absolute;left:24px;bottom:16vh;z-index:6;display:flex;gap:14px;align-items:center;background:var(--dark);color:#fff;
@@ -181,3 +181,11 @@ main{position:relative}
 .avail-1{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 .avail-2{opacity:1;pointer-events:auto;transform:translate(-50%,0);bottom:auto;top:88px;padding:11px 22px;font-size:14px}
 @media(max-width:640px){.avail{font-size:13.5px;padding:12px 20px;bottom:17vh}.avail-2{top:78px}}
+
+.hero-role,.hero-loc{animation:fadeUp 1s .5s both}
+.marquee{animation:fadeUp 1.1s .8s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero-loc{animation-name:fadeUp}
+
+.hero-role{top:42%}
+@media(max-width:640px){.callout:nth-of-type(odd){display:none}.hero-loc{bottom:24vh}}
