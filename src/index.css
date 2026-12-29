@@ -290,3 +290,15 @@ body,.nav,.panel{transition:background .6s,color .6s}
 html[data-theme=dark] .pull-label{color:#cbbd97}
 .pull-lamp{height:380px}
 .pull-cord{transform-origin:top center}
+
+/* lamp v3: darker dark, stronger soft-faded light, richer shade */
+html[data-theme=dark] body{background:#0a0b0e}
+html[data-theme=dark] .fixed-veil{background:rgba(6,7,10,.82)}
+.lamp-cone{filter:blur(14px);background:radial-gradient(ellipse 62% 88% at 50% 0%,rgba(255,205,110,.55),rgba(255,190,90,.22) 48%,transparent 78%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)}
+html[data-theme=dark] .lamp-cone{opacity:1;background:radial-gradient(ellipse 62% 88% at 50% 0%,rgba(255,214,130,.75),rgba(255,195,95,.32) 48%,transparent 80%)}
+.lamp-bulb{box-shadow:0 0 55px 22px rgba(255,200,80,.65),0 0 120px 50px rgba(255,190,80,.28)}
+.lamp-shade{background:radial-gradient(ellipse at 36% 16%,#63907c,#28503f 42%,#173528 72%,#0e241b);box-shadow:inset -18px -10px 28px rgba(0,0,0,.55),inset 12px 10px 22px rgba(255,255,255,.18),0 14px 30px rgba(0,0,0,.35)}
+.pull-lamp{animation:lampSway 7s ease-in-out infinite}
+@keyframes lampSway{0%,100%{transform:rotate(.6deg)}50%{transform:rotate(-.6deg)}}
+html[data-theme=dark] .about,html[data-theme=dark] .panel{color:#f2efe6}
+html[data-theme=dark] p{color:rgba(242,239,230,.86)}
