@@ -355,3 +355,11 @@ html[data-intro="1"] .lamp-canvas{right:50%;transform:translateX(50%) scale(1.55
 .lamp-canvas{transition:transform 1.1s cubic-bezier(.65,0,.25,1),right 1.1s}
 html[data-intro="1"] .hero{opacity:0;pointer-events:none}
 .hero{transition:opacity 1.1s ease}
+
+/* callouts clean */
+.callout svg{display:none}
+.co-dot{display:none}
+.co-tag{position:static;background:rgba(18,18,22,.55);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 16px;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.co-tag small{letter-spacing:.18em;text-transform:uppercase;opacity:.75;font-size:10px}
+.co-tag b{font-size:15px}
+.callout.left{left:5vw}.callout.right{right:5vw}
