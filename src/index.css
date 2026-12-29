@@ -363,3 +363,6 @@ html[data-intro="1"] .hero{opacity:0;pointer-events:none}
 .co-tag small{letter-spacing:.18em;text-transform:uppercase;opacity:.75;font-size:10px}
 .co-tag b{font-size:15px}
 .callout.left{left:5vw}.callout.right{right:5vw}
+.lamp-canvas{width:520px;height:479px;right:calc(6vw - 190px)}
+@media(max-width:640px){.lamp-canvas{width:380px;height:350px;right:-120px}}
+html[data-intro="1"] .lamp-canvas{right:50%;transform:translateX(50%) scale(1.35)}
