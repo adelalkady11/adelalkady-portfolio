@@ -54,28 +54,31 @@ function Magnetic({children,className='',...props}){
 
 function PullCord(){
   const [dark,setDark]=useState(()=>localStorage.getItem('theme')==='dark')
-  const cordRef=useRef(null),beadRef=useRef(null),lampRef=useRef(null)
+  const groupRef=useRef(null),lampRef=useRef(null)
   useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('theme',dark?'dark':'light')},[dark])
+  const click=()=>{try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=dark?1800:1200;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.07);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.08)}catch(e){}}
+  const toggle=()=>{click();setDark(d=>!d)}
   useEffect(()=>{
-    const bead=beadRef.current,cord=cordRef.current,lamp=lampRef.current
-    let startY=0,startX=0,drag=false,dy=0,dx=0
-    const down=e=>{drag=true;startY=e.clientY;startX=e.clientX;bead.setPointerCapture(e.pointerId);gsap.killTweensOf([bead,cord,lamp])}
-    const move=e=>{if(!drag)return;dy=Math.max(0,Math.min(110,e.clientY-startY));dx=Math.max(-60,Math.min(60,e.clientX-startX))
-      bead.style.transform=`translate(${dx}px,${dy}px)`;cord.style.transform=`rotate(${dx*.12}deg) scaleY(${1+dy/90})`}
+    const group=groupRef.current,lamp=lampRef.current,bead=group.querySelector('.pull-bead')
+    let startY=0,startX=0,drag=false,dy=0,dx=0,moved=false
+    const down=e=>{drag=true;moved=false;startY=e.clientY;startX=e.clientX;bead.setPointerCapture(e.pointerId);gsap.killTweensOf([group,lamp])}
+    const move=e=>{if(!drag)return;dy=Math.max(0,Math.min(130,e.clientY-startY));dx=Math.max(-70,Math.min(70,e.clientX-startX));if(Math.abs(dy)+Math.abs(dx)>6)moved=true
+      group.style.transform=`translate(${dx}px,${dy}px) rotate(${dx*.1}deg)`}
     const up=()=>{if(!drag)return;drag=false
-      if(dy>44)setDark(d=>!d)
-      gsap.to(bead,{x:0,y:0,duration:1.1,ease:'elastic.out(1,.35)',clearProps:'transform'})
-      gsap.fromTo(lamp,{rotate:dx*.15},{rotate:0,duration:1.4,ease:'elastic.out(1,.25)'})
-      cord.style.transform='';dy=0;dx=0}
+      if(!moved||dy>44)toggle()
+      gsap.to(group,{x:0,y:0,rotation:0,duration:1.2,ease:'elastic.out(1,.32)',clearProps:'transform'})
+      gsap.fromTo(lamp,{rotation:dx*.12},{rotation:0,duration:1.6,ease:'elastic.out(1,.22)'})
+      dy=0;dx=0}
     bead.addEventListener('pointerdown',down);bead.addEventListener('pointermove',move);bead.addEventListener('pointerup',up)
     return ()=>{bead.removeEventListener('pointerdown',down);bead.removeEventListener('pointermove',move);bead.removeEventListener('pointerup',up)}
-  },[])
-  return <div className={`pull-lamp ${dark?'off':'on'}`} ref={lampRef} aria-hidden="false">
+  },[dark])
+  return <div className={`pull-lamp ${dark?'off':'on'}`} ref={lampRef}>
     <div className="lamp-wire"></div><div className="lamp-shade"></div>
     <div className="lamp-bulb"><i></i></div><div className="lamp-cone"></div>
-    <div className="pull-cord" ref={cordRef}></div>
-    <button className="pull-bead" ref={beadRef} role="switch" aria-checked={!dark} aria-label="Pull to toggle light"
-      onClick={e=>{if(e.detail===0)setDark(d=>!d)}}></button>
+    <div className="pull-group" ref={groupRef}>
+      <div className="pull-cord"></div>
+      <button className="pull-bead" role="switch" aria-checked={!dark} aria-label="Pull to toggle light"></button>
+    </div>
   </div>
 }
 function Spotlight(){

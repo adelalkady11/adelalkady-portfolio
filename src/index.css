@@ -257,3 +257,16 @@ html[data-theme=dark] .stat,html[data-theme=dark] .service{border-color:rgba(255
 html[data-theme=dark] a:hover{text-shadow:0 0 18px rgba(255,214,120,.65)}
 html[data-theme=dark] h2:hover,html[data-theme=dark] h3:hover{text-shadow:0 0 26px rgba(255,214,120,.55)}
 body,.nav,.panel{transition:background .6s,color .6s}
+
+/* pull lamp v2: bigger, nearer center, cord+bead one group */
+.pull-lamp{right:16vw;width:110px;height:300px}
+.lamp-wire{height:90px}
+.lamp-shade{top:88px;width:96px;height:50px}
+.lamp-bulb{top:132px;width:38px;height:50px}
+.lamp-cone{top:150px;width:340px;height:360px}
+.pull-group{position:absolute;left:calc(50% + 34px);top:104px;width:24px;height:190px;transform-origin:top center}
+.pull-cord{left:11px;top:0;height:150px}
+.pull-bead{left:2px;top:148px;width:20px;height:28px}
+.pull-lamp.on .lamp-bulb{animation:bulbFlicker .45s ease}
+@keyframes bulbFlicker{0%{opacity:.2}25%{opacity:1}45%{opacity:.35}65%{opacity:1}80%{opacity:.6}100%{opacity:1}}
+@media(max-width:640px){.pull-lamp{right:6vw;transform:scale(.78);transform-origin:top right}}
