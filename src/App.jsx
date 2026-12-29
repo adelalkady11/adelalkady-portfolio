@@ -55,6 +55,7 @@ export default function App(){
   const canvasRef=useRef(null), heroRef=useRef(null), workRef=useRef(null)
   const [progress,setProgress]=useState(0)
   const [avail,setAvail]=useState(0) // 0 hidden, 1 bottom, 2 docked top
+  const [isMobile]=useState(()=>typeof window!=='undefined'&&matchMedia('(max-width:820px)').matches)
   const cardRefs=useRef([]),dockRef=useRef(null)
 
   useEffect(()=>{
@@ -64,8 +65,9 @@ export default function App(){
     const tick=t=>lenis.raf(t*1000)
     gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0)
 
-    // Hero frame scrub
-    const canvas=canvasRef.current,ctx=canvas.getContext('2d')
+    // Hero frame scrub (desktop only; mobile gets photo hero)
+    let heroST=null
+    if(!isMobile){const canvas=canvasRef.current,ctx=canvas.getContext('2d')
     const frames=[];const N=96;let loaded=0,current=-1
     const draw=i=>{if(i===current||!frames[i]?.complete)return;current=i
       const img=frames[i],cw=canvas.width,ch=canvas.height
@@ -78,12 +80,13 @@ export default function App(){
     for(let i=1;i<=N;i++){const img=new Image();img.src=`/hero-frames/frame-${String(i).padStart(3,'0')}.webp`
       img.onload=()=>{loaded++;if(i===1)resize()};frames.push(img)}
     addEventListener('resize',resize)
-    const heroST=ScrollTrigger.create({trigger:heroRef.current,start:'top top',end:'bottom bottom',scrub:.4,
+    heroST=ScrollTrigger.create({trigger:heroRef.current,start:'top top',end:'bottom bottom',scrub:.4,
       onUpdate:self=>{progressRef.current=self.progress;setProgress(self.progress);draw(Math.round(self.progress*(N-1)))
         setAvail(self.progress>=.82?1:0)}})
     const onScroll=()=>{const heroH=heroRef.current.offsetHeight
       setAvail(scrollY>heroH-innerHeight*.55?2:(progressRef.current>=.82?1:0))}
-    addEventListener('scroll',onScroll,{passive:true})
+    addEventListener('scroll',onScroll,{passive:true})}
+    else{setAvail(1);const onScrollM=()=>setAvail(scrollY>innerHeight*.6?2:1);addEventListener('scroll',onScrollM,{passive:true})}
 
     // Reveal animations
     gsap.utils.toArray('.reveal').forEach(el=>{
@@ -121,7 +124,7 @@ export default function App(){
             dock.querySelector('.counter-num').textContent=String(active+1).padStart(2,'0')}}}
       raf=requestAnimationFrame(workLoop)}
     workLoop()
-    return ()=>{removeEventListener('scroll',onScroll);heroST.kill();cancelAnimationFrame(raf);removeEventListener('resize',resize);lenis.destroy();gsap.ticker.remove(tick)}
+    return ()=>{heroST&&heroST.kill();cancelAnimationFrame(raf);removeEventListener('resize',resize);lenis.destroy();gsap.ticker.remove(tick)}
   },[])
 
 
@@ -139,12 +142,12 @@ export default function App(){
     <a className={`avail avail-${avail}`} href="https://wa.me/201154618873?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A7%D8%AF%D9%84%D8%8C%20%D9%83%D9%86%D8%AA%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D9%86%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B9%20%D8%A8%D8%B9%D8%B6%20%D8%A8%D8%B1%D9%88%D8%AC%D9%83%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF" target="_blank" rel="noreferrer" data-cursor="">
       <i></i><span className="avail-full">Available for new projects</span><span className="avail-start">Start</span></a>
 
-    <section className="hero" id="top" ref={heroRef}>
+    <section className={`hero ${isMobile?'hero-photo-mode':''}`} id="top" ref={heroRef}>
       <div className="hero-sticky">
-        <canvas ref={canvasRef}></canvas>
+        {isMobile?<><div className="hero-circle" aria-hidden="true"></div><img className="hero-photo" src="/hero.png" alt="Adel Alkady"/></>:<canvas ref={canvasRef}></canvas>}
         <div className="hero-role"><span>Video Editor</span><span>& Content Creator</span><span className="hero-role-sub">Software Engineer</span></div>
         <div className="hero-loc"><i></i><div>Based in Tanta, Egypt<small>Worked with international brands</small></div></div>
-        {CALLOUTS.map(c=>(
+        {!isMobile&&CALLOUTS.map(c=>(
           <div key={c.label} className={`callout ${c.side} ${progress>=c.at?'on':''}`} style={{top:c.top}}>
             <div className="co-dot"></div>
             <svg width="170" height="80" viewBox="0 0 170 80">
