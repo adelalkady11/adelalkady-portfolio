@@ -346,3 +346,12 @@ html[data-theme=dark] .hero-circle{background:#8a6d14}
 .hero{height:440vh}
 .hero-sticky{position:sticky;top:0}
 .hero.hero-photo-mode{height:100vh}
+
+/* intro: black screen, big lamp only; first pull reveals site */
+html[data-intro="1"] body{background:#000}
+html[data-intro="1"] .nav,html[data-intro="1"] main,html[data-intro="1"] footer,html[data-intro="1"] .avail,html[data-intro="1"] .fixed-bg,html[data-intro="1"] .fixed-veil{opacity:0;pointer-events:none}
+.nav,main,footer,.avail{transition:opacity 1.1s ease}
+html[data-intro="1"] .lamp-canvas{right:50%;transform:translateX(50%) scale(1.55);transform-origin:top center}
+.lamp-canvas{transition:transform 1.1s cubic-bezier(.65,0,.25,1),right 1.1s}
+html[data-intro="1"] .hero{opacity:0;pointer-events:none}
+.hero{transition:opacity 1.1s ease}

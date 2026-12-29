@@ -53,15 +53,17 @@ function Magnetic({children,className='',...props}){
 
 function LampSwitch(){
   const canvasRef=useRef(null),haloRef=useRef(null)
-  const [dark,setDark]=useState(()=>localStorage.getItem('theme')==='dark')
-  const darkRef=useRef(dark)
-  useEffect(()=>{darkRef.current=dark;document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('theme',dark?'dark':'light')},[dark])
+  const [dark,setDark]=useState(false)
+  const [intro,setIntro]=useState(true)
+  const darkRef=useRef(dark),introRef=useRef(true)
+  useEffect(()=>{darkRef.current=dark;document.documentElement.dataset.theme=dark?'dark':'light'},[dark])
+  useEffect(()=>{introRef.current=intro;document.documentElement.dataset.intro=intro?'1':'0'},[intro])
   useEffect(()=>{
     const cv=canvasRef.current,ctx=cv.getContext('2d')
     const W=460,H=640;cv.width=W*2;cv.height=H*2;ctx.scale(2,2)
     const anchor={x:330,y:150},SEG=13,N=15
     let pts=Array.from({length:N},(_,i)=>({x:anchor.x+38,y:anchor.y+i*SEG,px:anchor.x+38,py:anchor.y+i*SEG}))
-    let drag=false,armed=true,glow=darkRef.current?0:1,raf,last=performance.now(),acc=0
+    let drag=false,armed=true,glow=0,raf,last=performance.now(),acc=0
     const tick=()=>{try{const ac=new(window.AudioContext||window.webkitAudioContext)(),t=ac.currentTime
       const buf=ac.createBuffer(1,ac.sampleRate*.025,ac.sampleRate),d=buf.getChannelData(0)
       for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.5)
@@ -78,18 +80,17 @@ function LampSwitch(){
         a.x+=dx*diff*(wa/tot)* (wa?1:0);a.y+=dy*diff*(wa/tot)*(wa?1:0)
         b.x-=dx*diff*(wb/tot)*(wb?1:0);b.y-=dy*diff*(wb/tot)*(wb?1:0)}
       const bead=pts[N-1],travel=bead.y-(anchor.y+(N-1)*SEG)
-      if(armed&&travel>58){armed=false;tick();setDark(d=>!d)}
+      if(armed&&travel>58){armed=false;tick();if(introRef.current)setIntro(false);else setDark(d=>!d)}
       if(travel<18)armed=true
     }
     const draw=()=>{
       ctx.clearRect(0,0,W,H)
-      const target=darkRef.current?0:1;glow+=(target-glow)*.07
+      const target=darkRef.current?1:0;glow+=(target-glow)*.07
       const cx=anchor.x,shadeY=anchor.y-58
       // light cone soft
       if(glow>.01){const grd=ctx.createRadialGradient(cx,anchor.y,10,cx,anchor.y+330,360)
-        grd.addColorStop(0,`rgba(255,214,130,${.62*glow})`);grd.addColorStop(.45,`rgba(255,190,95,${.26*glow})`);grd.addColorStop(1,'rgba(255,180,80,0)')
-        ctx.save();ctx.filter='blur(18px)';ctx.beginPath();ctx.moveTo(cx-58,anchor.y);ctx.lineTo(cx+58,anchor.y);ctx.lineTo(cx+235,H);ctx.lineTo(cx-235,H);ctx.closePath();ctx.clip()
-        ctx.fillStyle=grd;ctx.fillRect(0,0,W,H);ctx.restore()
+        grd.addColorStop(0,`rgba(255,220,150,${.85*glow})`);grd.addColorStop(.4,`rgba(255,195,100,${.42*glow})`);grd.addColorStop(.75,`rgba(255,185,90,${.14*glow})`);grd.addColorStop(1,'rgba(255,180,80,0)')
+        ctx.save();ctx.translate(cx,anchor.y);ctx.scale(.72,1.25);ctx.translate(-cx,-anchor.y);ctx.fillStyle=grd;ctx.beginPath();ctx.arc(cx,anchor.y+330,360,0,7);ctx.fill();ctx.restore()
         const halo=ctx.createRadialGradient(cx,anchor.y+6,2,cx,anchor.y+6,120)
         halo.addColorStop(0,`rgba(255,230,170,${.85*glow})`);halo.addColorStop(1,'rgba(255,200,100,0)')
         ctx.fillStyle=halo;ctx.beginPath();ctx.arc(cx,anchor.y+6,120,0,7);ctx.fill()}
