@@ -66,7 +66,7 @@ function PullCord(){
       group.style.transform=`translate(${dx}px,${dy}px) rotate(${dx*.1}deg)`}
     const up=()=>{if(!drag)return;drag=false
       if(!moved||dy>44)toggle()
-      gsap.to(group,{x:0,y:0,rotation:0,duration:1.2,ease:'elastic.out(1,.32)',clearProps:'transform'})
+      let px=dx,py=dy,vx=0,vy=0;const spring=()=>{vx+=(-px*.14-vx*.12);vy+=(-py*.14-vy*.12);px+=vx;py+=vy;group.style.transform=`translate(${px}px,${py}px) rotate(${px*.1}deg)`;if(Math.abs(px)+Math.abs(py)+Math.abs(vx)+Math.abs(vy)>.4)requestAnimationFrame(spring);else group.style.transform=''};requestAnimationFrame(spring)
       gsap.fromTo(lamp,{rotation:dx*.12},{rotation:0,duration:1.6,ease:'elastic.out(1,.22)'})
       dy=0;dx=0}
     bead.addEventListener('pointerdown',down);bead.addEventListener('pointermove',move);bead.addEventListener('pointerup',up)
@@ -152,7 +152,7 @@ export default function App(){
 
 
   return <>
-    <Cursor/><PullCord/><Spotlight/>
+    <Cursor/><PullCord/>
     <div className="fixed-bg"></div><div className="fixed-veil"></div>
 
     <header className="nav">

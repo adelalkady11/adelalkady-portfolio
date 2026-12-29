@@ -270,3 +270,8 @@ body,.nav,.panel{transition:background .6s,color .6s}
 .pull-lamp.on .lamp-bulb{animation:bulbFlicker .45s ease}
 @keyframes bulbFlicker{0%{opacity:.2}25%{opacity:1}45%{opacity:.35}65%{opacity:1}80%{opacity:.6}100%{opacity:1}}
 @media(max-width:640px){.pull-lamp{right:6vw;transform:scale(.78);transform-origin:top right}}
+
+/* bigger bead, no spotlight halo */
+.spotlight-halo{display:none!important}
+.pull-bead{width:30px;height:40px;left:-3px;top:142px}
+.pull-cord{height:146px}
