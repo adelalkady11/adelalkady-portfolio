@@ -69,8 +69,10 @@ export default function App(){
     const frames=[];const N=96;let loaded=0,current=-1
     const draw=i=>{if(i===current||!frames[i]?.complete)return;current=i
       const img=frames[i],cw=canvas.width,ch=canvas.height
-      const s=Math.max(cw/img.width,ch/img.height),w=img.width*s,h=img.height*s
-      ctx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h)}
+      const portrait=cw<ch
+      const s=portrait?Math.min(cw/img.width,ch/img.height):Math.max(cw/img.width,ch/img.height),w=img.width*s,h=img.height*s
+      if(portrait){ctx.fillStyle='#9aa1a6';ctx.fillRect(0,0,cw,ch)}
+      ctx.drawImage(img,(cw-w)/2,portrait?(ch-h)*.38:(ch-h)/2,w,h)}
     const resize=()=>{canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;current=-1;draw(Math.round(progressRef.current*(N-1)))}
     const progressRef={current:0}
     for(let i=1;i<=N;i++){const img=new Image();img.src=`/hero-frames/frame-${String(i).padStart(3,'0')}.webp`
