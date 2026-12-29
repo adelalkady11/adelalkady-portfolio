@@ -7,17 +7,17 @@ gsap.registerPlugin(ScrollTrigger)
 
 const DRIVE = (id) => `https://drive.google.com/file/d/${id}/view`
 const PROJECTS = [
-  { id:'qubbat', title:'Qubbat Al Omran', role:'Saudi National Day campaign. Idea, script and the full video, start to finish.', tags:'Campaign · Script · Edit', x:24, tilt:-2, drive:'1P6GPN0EhRt-syfbYZiKDBESll8ab_rvB' },
-  { id:'gym', title:'Calisthenics Coach', role:'Personal branding series. Idea, script, filming, directing, lighting and editing. A to Z.', tags:'Personal Branding · A to Z', x:72, tilt:2, drive:'1iRZl9ON0NN6IYf0yRAP3i5Df2WrIookp' },
   { id:'oma', title:'OMA', role:'Brand reel with animated captions and motion graphics built around the message.', tags:'Brand Reel · Motion', x:38, tilt:-1.6, drive:'1_9mXDdA42hS6VKfDyQBpfWEUG4E99wf5' },
   { id:'atwaj', title:'ATWAJ', role:'Product ad for a Saudi sweets brand, edited at WIDA with animated Arabic captions.', tags:'Product Ad · WIDA', x:76, tilt:2.2, drive:'1PjqD7YQmWFo0fxSP3_1u3P92ybr4DNmI' },
-  { id:'qershenat', title:'Qershenat', role:'Freelance UGC, filmed and edited by me. In front of the camera and behind it.', tags:'UGC · Freelance', x:22, tilt:1.8, drive:'1Fzg2e4LXH19Jzs1DPigjKvByWIflPNdQ' },
+  { id:'success', title:'Success by Action', role:'English motion graphics piece. Type, rhythm and paper-style animation.', tags:'Motion Graphics', x:44, tilt:1.6, drive:'1K-lNmEww4Dr0iqy6AaXC0B2ttIUym3X2' },
+  { id:'qubbat', title:'Qubbat Al Omran', role:'Saudi National Day campaign. Idea, script and the full video, start to finish.', tags:'Campaign · Script · Edit', x:24, tilt:-2, drive:'1P6GPN0EhRt-syfbYZiKDBESll8ab_rvB' },
+  { id:'lineball', title:'Line Ball Animation', role:'Logo animation built entirely in After Effects. Light, lines and timing.', tags:'Logo Animation · AE', x:68, tilt:-2, drive:'1Na-_HNu8O8xalqTvlTacvoe1kfwPdFzM' },
   { id:'handy', title:'Handy', role:'Before / after product ad. Green screen out, office world in.', tags:'Before After · WIDA', x:64, tilt:-2.2, drive:'1_MSIuuDx-441E2kZW4bdVNQipjkRGABX' },
   { id:'atwaj4', title:'ATWAJ — Oud Al Bait', role:'A different presenter, script and idea for the same Saudi brand.', tags:'Product Ad · WIDA', x:34, tilt:1.7, drive:'1VNPRZAD4bJPQOs7tExUaYU-w4Uj-eqRN' },
   { id:'reputation', title:'OMA — Style B', role:'Reputation protection reel with a different editing style, vectors and graphics.', tags:'Brand Reel · Vectors', x:74, tilt:-1.8, drive:'1wg7Qh1PlOblamI2SXzRVB932iLzs8ESH' },
   { id:'motion3d', title:'Motion & 3D Text', role:'After Effects piece. 3D text, animated type and scene transitions.', tags:'After Effects · 3D Text', x:28, tilt:2, drive:'1C3PkTZSQaGvFY9Jpkzx4oHmzdgdX9CoN' },
-  { id:'lineball', title:'Line Ball Animation', role:'Logo animation built entirely in After Effects. Light, lines and timing.', tags:'Logo Animation · AE', x:68, tilt:-2, drive:'1Na-_HNu8O8xalqTvlTacvoe1kfwPdFzM' },
-  { id:'success', title:'Success by Action', role:'English motion graphics piece. Type, rhythm and paper-style animation.', tags:'Motion Graphics', x:44, tilt:1.6, drive:'1K-lNmEww4Dr0iqy6AaXC0B2ttIUym3X2' },
+  { id:'qershenat', title:'Qershenat', role:'Freelance UGC, filmed and edited by me. In front of the camera and behind it.', tags:'UGC · Freelance', x:22, tilt:1.8, drive:'1Fzg2e4LXH19Jzs1DPigjKvByWIflPNdQ' },
+  { id:'gym', title:'Calisthenics Coach', role:'Personal branding series. Idea, script, filming, directing, lighting and editing. A to Z.', tags:'Personal Branding · A to Z', x:72, tilt:2, drive:'1iRZl9ON0NN6IYf0yRAP3i5Df2WrIookp' },
 ]
 
 const CALLOUTS = [
@@ -92,8 +92,8 @@ export default function App(){
         cardRefs.current.forEach((el,i)=>{if(!el)return
           const local=smooth*PROJECTS.length-(i+.5)
           const d=Math.min(1,Math.abs(local)*1.15)
-          const y=-local*vh*1.02
-          el.style.transform=`translate(-50%,-50%) translate3d(0,${y}px,0) rotate(${PROJECTS[i].tilt}deg) rotateY(${(PROJECTS[i].x-50)/50*10*(1-d*.4)}deg) rotateX(${d*7*(local>0?-1:1)}deg) scale(${1.1-d*.24})`
+          const y=-local*vh*.8
+          const cx=innerWidth<700?50+(PROJECTS[i].x-50)*.42:PROJECTS[i].x; el.style.left=cx+'%'; el.style.transform=`translate(-50%,-50%) translate3d(0,${y}px,0) rotate(${PROJECTS[i].tilt}deg) rotateY(${(PROJECTS[i].x-50)/50*10*(1-d*.4)}deg) rotateX(${d*7*(local>0?-1:1)}deg) scale(${1.1-d*.24})`
           el.style.opacity=1-Math.max(0,d-.84)*3
           el.style.zIndex=4-Math.round(d*3)
           el.style.visibility=d>1.25?'hidden':'visible'})
