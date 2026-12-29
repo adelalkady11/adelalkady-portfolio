@@ -51,6 +51,42 @@ function Magnetic({children,className='',...props}){
   return <a ref={ref} className={`magnetic ${className}`} onPointerMove={move} onPointerLeave={leave} {...props}>{children}</a>
 }
 
+
+function PullCord(){
+  const [dark,setDark]=useState(()=>localStorage.getItem('theme')==='dark')
+  const cordRef=useRef(null),beadRef=useRef(null),lampRef=useRef(null)
+  useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('theme',dark?'dark':'light')},[dark])
+  useEffect(()=>{
+    const bead=beadRef.current,cord=cordRef.current,lamp=lampRef.current
+    let startY=0,startX=0,drag=false,dy=0,dx=0
+    const down=e=>{drag=true;startY=e.clientY;startX=e.clientX;bead.setPointerCapture(e.pointerId);gsap.killTweensOf([bead,cord,lamp])}
+    const move=e=>{if(!drag)return;dy=Math.max(0,Math.min(110,e.clientY-startY));dx=Math.max(-60,Math.min(60,e.clientX-startX))
+      bead.style.transform=`translate(${dx}px,${dy}px)`;cord.style.transform=`rotate(${dx*.12}deg) scaleY(${1+dy/90})`}
+    const up=()=>{if(!drag)return;drag=false
+      if(dy>44)setDark(d=>!d)
+      gsap.to(bead,{x:0,y:0,duration:1.1,ease:'elastic.out(1,.35)',clearProps:'transform'})
+      gsap.fromTo(lamp,{rotate:dx*.15},{rotate:0,duration:1.4,ease:'elastic.out(1,.25)'})
+      cord.style.transform='';dy=0;dx=0}
+    bead.addEventListener('pointerdown',down);bead.addEventListener('pointermove',move);bead.addEventListener('pointerup',up)
+    return ()=>{bead.removeEventListener('pointerdown',down);bead.removeEventListener('pointermove',move);bead.removeEventListener('pointerup',up)}
+  },[])
+  return <div className={`pull-lamp ${dark?'off':'on'}`} ref={lampRef} aria-hidden="false">
+    <div className="lamp-wire"></div><div className="lamp-shade"></div>
+    <div className="lamp-bulb"><i></i></div><div className="lamp-cone"></div>
+    <div className="pull-cord" ref={cordRef}></div>
+    <button className="pull-bead" ref={beadRef} role="switch" aria-checked={!dark} aria-label="Pull to toggle light"
+      onClick={e=>{if(e.detail===0)setDark(d=>!d)}}></button>
+  </div>
+}
+function Spotlight(){
+  const ref=useRef(null)
+  useEffect(()=>{const el=ref.current;let x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,raf
+    const move=e=>{tx=e.clientX;ty=e.clientY};addEventListener('pointermove',move)
+    const loop=()=>{x+=(tx-x)*.16;y+=(ty-y)*.16;el.style.transform=`translate(${x-160}px,${y-160}px)`;raf=requestAnimationFrame(loop)};loop()
+    return ()=>{removeEventListener('pointermove',move);cancelAnimationFrame(raf)}},[])
+  return <div className="spotlight-halo" ref={ref} aria-hidden="true"></div>
+}
+
 export default function App(){
   const heroRef=useRef(null), workRef=useRef(null)
   const [progress,setProgress]=useState(0)
@@ -113,7 +149,7 @@ export default function App(){
 
 
   return <>
-    <Cursor/>
+    <Cursor/><PullCord/><Spotlight/>
     <div className="fixed-bg"></div><div className="fixed-veil"></div>
 
     <header className="nav">
