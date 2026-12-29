@@ -80,7 +80,7 @@ function LampSwitch(){
         a.x+=dx*diff*(wa/tot)* (wa?1:0);a.y+=dy*diff*(wa/tot)*(wa?1:0)
         b.x-=dx*diff*(wb/tot)*(wb?1:0);b.y-=dy*diff*(wb/tot)*(wb?1:0)}
       const bead=pts[N-1],travel=bead.y-(anchor.y+(N-1)*SEG)
-      if(armed&&travel>58){armed=false;tick();if(introRef.current)setIntro(false);else setDark(d=>!d)}
+      if(armed&&travel>58){armed=false;tick();if(introRef.current){setDark(true);setTimeout(()=>{setIntro(false);setTimeout(()=>setDark(false),1100)},950)}else setDark(d=>!d)}
       if(travel<18)armed=true
     }
     const draw=()=>{
