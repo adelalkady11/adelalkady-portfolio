@@ -128,6 +128,7 @@ export default function App(){
 
     <section className="hero" id="top" ref={heroRef}>
       <div className="hero-sticky">
+        <div className="hero-circle" aria-hidden="true"></div>
         <img className="hero-photo" src="/hero.png" alt="Adel Alkady"/>
         <div className="hero-role"><span>Video Editor</span><span>& Content Creator</span><span className="hero-role-sub">Software Engineer</span></div>
         <div className="hero-loc"><i></i><div>Based in Tanta, Egypt<small>Worked with international brands</small></div></div>
