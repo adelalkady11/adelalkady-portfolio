@@ -366,3 +366,6 @@ html[data-intro="1"] .hero{opacity:0;pointer-events:none}
 .lamp-canvas{width:520px;height:479px;right:calc(6vw - 190px)}
 @media(max-width:640px){.lamp-canvas{width:380px;height:350px;right:-120px}}
 html[data-intro="1"] .lamp-canvas{right:50%;transform:translateX(50%) scale(1.35)}
+.hero-name span{display:inline-block;animation:nameGlow 1s ease both}
+@keyframes nameGlow{from{opacity:.25;text-shadow:none}to{opacity:1;text-shadow:0 0 26px rgba(255,205,110,.55)}}
+.marquee{animation:nameGlow 1.4s ease both}

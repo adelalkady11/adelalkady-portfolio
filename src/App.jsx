@@ -68,7 +68,7 @@ function LampSwitch(){
       const buf=ac.createBuffer(1,ac.sampleRate*.025,ac.sampleRate),d=buf.getChannelData(0)
       for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.5)
       const src=ac.createBufferSource();src.buffer=buf;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=3400;f.Q.value=7
-      const g=ac.createGain();g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.0001,t+.045)
+      const g=ac.createGain();g.gain.setValueAtTime(.95,t);g.gain.exponentialRampToValueAtTime(.0001,t+.045)
       src.connect(f).connect(g).connect(ac.destination);src.start()}catch(e){}}
     const step=()=>{
       for(let i=1;i<N;i++){const p=pts[i];if(drag&&i===N-1)continue
@@ -80,7 +80,7 @@ function LampSwitch(){
         a.x+=dx*diff*(wa/tot)* (wa?1:0);a.y+=dy*diff*(wa/tot)*(wa?1:0)
         b.x-=dx*diff*(wb/tot)*(wb?1:0);b.y-=dy*diff*(wb/tot)*(wb?1:0)}
       const bead=pts[N-1],travel=bead.y-(anchor.y+(N-1)*SEG)
-      if(armed&&travel>58){armed=false;tick();if(introRef.current){setDark(true);setTimeout(()=>{setIntro(false);setTimeout(()=>setDark(false),1100)},950)}else setDark(d=>!d)}
+      if(armed&&travel>58){armed=false;tick();if(introRef.current){setDark(true);setTimeout(()=>{setIntro(false);setTimeout(()=>setDark(false),900)},420)}else setDark(d=>!d)}
       if(travel<18)armed=true
     }
     const draw=()=>{
@@ -94,6 +94,8 @@ function LampSwitch(){
         const halo=ctx.createRadialGradient(cx,anchor.y+6,2,cx,anchor.y+6,120)
         halo.addColorStop(0,`rgba(255,230,170,${.85*glow})`);halo.addColorStop(1,'rgba(255,200,100,0)')
         ctx.fillStyle=halo;ctx.beginPath();ctx.arc(cx,anchor.y+6,120,0,7);ctx.fill()}
+      if(glow>.05){ctx.fillStyle=`rgba(255,230,180,${.5*glow})`;const now=performance.now()/1000
+        for(let i=0;i<46;i++){const seed=i*137.5;const px=cx+Math.sin(seed)*150+Math.sin(now*.35+i)*14;const py=anchor.y+((seed*7+now*22)%330);const r=1+((i*29)%10)/6;ctx.globalAlpha=.25+.55*Math.abs(Math.sin(now*.8+i));ctx.beginPath();ctx.arc(px,py,r,0,7);ctx.fill()}ctx.globalAlpha=1}
       // wire
       ctx.strokeStyle='#222';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,shadeY-14);ctx.stroke()
       // cap
