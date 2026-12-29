@@ -51,6 +51,87 @@ function Magnetic({children,className='',...props}){
   return <a ref={ref} className={`magnetic ${className}`} onPointerMove={move} onPointerLeave={leave} {...props}>{children}</a>
 }
 
+function LampSwitch(){
+  const canvasRef=useRef(null),haloRef=useRef(null)
+  const [dark,setDark]=useState(()=>localStorage.getItem('theme')==='dark')
+  const darkRef=useRef(dark)
+  useEffect(()=>{darkRef.current=dark;document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('theme',dark?'dark':'light')},[dark])
+  useEffect(()=>{
+    const cv=canvasRef.current,ctx=cv.getContext('2d')
+    const W=460,H=640;cv.width=W*2;cv.height=H*2;ctx.scale(2,2)
+    const anchor={x:330,y:150},SEG=13,N=15
+    let pts=Array.from({length:N},(_,i)=>({x:anchor.x+38,y:anchor.y+i*SEG,px:anchor.x+38,py:anchor.y+i*SEG}))
+    let drag=false,armed=true,glow=darkRef.current?0:1,raf,last=performance.now(),acc=0
+    const tick=()=>{try{const ac=new(window.AudioContext||window.webkitAudioContext)(),t=ac.currentTime
+      const buf=ac.createBuffer(1,ac.sampleRate*.025,ac.sampleRate),d=buf.getChannelData(0)
+      for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.5)
+      const src=ac.createBufferSource();src.buffer=buf;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=3400;f.Q.value=7
+      const g=ac.createGain();g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.0001,t+.045)
+      src.connect(f).connect(g).connect(ac.destination);src.start()}catch(e){}}
+    const step=()=>{
+      for(let i=1;i<N;i++){const p=pts[i];if(drag&&i===N-1)continue
+        const vx=(p.x-p.px)*.985,vy=(p.y-p.py)*.985;p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+.55}
+      pts[0].x=anchor.x+38;pts[0].y=anchor.y
+      for(let k=0;k<22;k++)for(let i=0;i<N-1;i++){const a=pts[i],b=pts[i+1]
+        let dx=b.x-a.x,dy=b.y-a.y;const dist=Math.hypot(dx,dy)||.001,diff=(dist-SEG)/dist
+        const wa=i===0?0:.5,wb=(drag&&i+1===N-1)?0:.5,tot=wa+wb||1
+        a.x+=dx*diff*(wa/tot)* (wa?1:0);a.y+=dy*diff*(wa/tot)*(wa?1:0)
+        b.x-=dx*diff*(wb/tot)*(wb?1:0);b.y-=dy*diff*(wb/tot)*(wb?1:0)}
+      const bead=pts[N-1],travel=bead.y-(anchor.y+(N-1)*SEG)
+      if(armed&&travel>58){armed=false;tick();setDark(d=>!d)}
+      if(travel<18)armed=true
+    }
+    const draw=()=>{
+      ctx.clearRect(0,0,W,H)
+      const target=darkRef.current?0:1;glow+=(target-glow)*.07
+      const cx=anchor.x,shadeY=anchor.y-58
+      // light cone soft
+      if(glow>.01){const grd=ctx.createRadialGradient(cx,anchor.y,10,cx,anchor.y+330,360)
+        grd.addColorStop(0,`rgba(255,214,130,${.62*glow})`);grd.addColorStop(.45,`rgba(255,190,95,${.26*glow})`);grd.addColorStop(1,'rgba(255,180,80,0)')
+        ctx.save();ctx.filter='blur(18px)';ctx.beginPath();ctx.moveTo(cx-58,anchor.y);ctx.lineTo(cx+58,anchor.y);ctx.lineTo(cx+235,H);ctx.lineTo(cx-235,H);ctx.closePath();ctx.clip()
+        ctx.fillStyle=grd;ctx.fillRect(0,0,W,H);ctx.restore()
+        const halo=ctx.createRadialGradient(cx,anchor.y+6,2,cx,anchor.y+6,120)
+        halo.addColorStop(0,`rgba(255,230,170,${.85*glow})`);halo.addColorStop(1,'rgba(255,200,100,0)')
+        ctx.fillStyle=halo;ctx.beginPath();ctx.arc(cx,anchor.y+6,120,0,7);ctx.fill()}
+      // wire
+      ctx.strokeStyle='#222';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,shadeY-14);ctx.stroke()
+      // cap
+      ctx.fillStyle='#c9973f';ctx.fillRect(cx-8,shadeY-16,16,20)
+      // shade dome
+      const sg=ctx.createRadialGradient(cx-28,shadeY+6,8,cx,shadeY+30,95)
+      sg.addColorStop(0,'#63907c');sg.addColorStop(.45,'#28503f');sg.addColorStop(1,'#0e241b')
+      ctx.fillStyle=sg;ctx.beginPath();ctx.ellipse(cx,anchor.y,78,58,0,Math.PI,0);ctx.closePath();ctx.fill()
+      // bulb
+      const bg=ctx.createRadialGradient(cx,anchor.y+8,2,cx,anchor.y+8,20)
+      if(glow>.05){bg.addColorStop(0,'#fff8e2');bg.addColorStop(.6,'#ffd873');bg.addColorStop(1,'#f5b93f')}
+      else{bg.addColorStop(0,'#55565a');bg.addColorStop(1,'#2c2d30')}
+      ctx.fillStyle=bg;ctx.beginPath();ctx.arc(cx,anchor.y+8,17,0,7);ctx.fill()
+      // rim
+      ctx.fillStyle='#d9a94f';ctx.beginPath();ctx.ellipse(cx,anchor.y,82,5,0,0,7);ctx.fill()
+      // rope smooth curve
+      ctx.strokeStyle='#cbbd97';ctx.lineWidth=2.4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y)
+      for(let i=1;i<N-1;i++){const mx=(pts[i].x+pts[i+1].x)/2,my=(pts[i].y+pts[i+1].y)/2;ctx.quadraticCurveTo(pts[i].x,pts[i].y,mx,my)}
+      ctx.lineTo(pts[N-1].x,pts[N-1].y);ctx.stroke()
+      // bead
+      const b=pts[N-1],bgd=ctx.createRadialGradient(b.x-5,b.y-6,2,b.x,b.y,17)
+      bgd.addColorStop(0,'#ffe9a8');bgd.addColorStop(.65,'#d9a94f');bgd.addColorStop(1,'#a97c2c')
+      ctx.fillStyle=bgd;ctx.beginPath();ctx.arc(b.x,b.y,15,0,7);ctx.fill()
+      ctx.fillStyle=darkRef.current?'#cbbd97':'#8a7a5c';ctx.font='600 13px Inter,sans-serif';ctx.fillText('← Pull me',b.x+24,b.y+5)
+    }
+    const loop=now=>{acc+=Math.min(50,now-last);last=now;while(acc>8.33){step();acc-=8.33}draw();raf=requestAnimationFrame(loop)}
+    raf=requestAnimationFrame(loop)
+    const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*(W/r.width),y:(e.clientY-r.top)*(H/r.height)}}
+    const down=e=>{const p=pos(e),b=pts[N-1];if(Math.hypot(p.x-b.x,p.y-b.y)<42){drag=true;cv.setPointerCapture(e.pointerId)}}
+    const move=e=>{if(!drag)return;const p=pos(e);const b=pts[N-1];b.px=b.x;b.py=b.y;b.x=Math.max(anchor.x-90,Math.min(anchor.x+110,p.x));b.y=Math.max(anchor.y+80,Math.min(anchor.y+300,p.y))}
+    const up=()=>{drag=false}
+    cv.addEventListener('pointerdown',down);cv.addEventListener('pointermove',move);cv.addEventListener('pointerup',up)
+    const haloMove=e=>{const h=haloRef.current;if(h)h.style.transform=`translate(${e.clientX-170}px,${e.clientY-170}px)`}
+    addEventListener('pointermove',haloMove)
+    return ()=>{cancelAnimationFrame(raf);removeEventListener('pointermove',haloMove)}
+  },[])
+  return <><canvas ref={canvasRef} className="lamp-canvas" aria-label="Pull the cord to toggle dark mode"></canvas><div ref={haloRef} className="cursor-halo" aria-hidden="true"></div></>
+}
+
 export default function App(){
   const canvasRef=useRef(null), heroRef=useRef(null), workRef=useRef(null)
   const [progress,setProgress]=useState(0)
@@ -129,7 +210,7 @@ export default function App(){
 
 
   return <>
-    <Cursor/>
+    <Cursor/><LampSwitch/>
     <div className="fixed-bg"></div><div className="fixed-veil"></div>
 
     <header className="nav">
