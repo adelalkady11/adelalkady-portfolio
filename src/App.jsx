@@ -73,11 +73,11 @@ function PullCord(){
     return ()=>{bead.removeEventListener('pointerdown',down);bead.removeEventListener('pointermove',move);bead.removeEventListener('pointerup',up)}
   },[dark])
   return <div className={`pull-lamp ${dark?'off':'on'}`} ref={lampRef}>
-    <div className="lamp-wire"></div><div className="lamp-shade"></div>
+    <div className="lamp-wire"></div><div className="lamp-cap"></div><div className="lamp-shade"></div><div className="lamp-rim"></div>
     <div className="lamp-bulb"><i></i></div><div className="lamp-cone"></div>
     <div className="pull-group" ref={groupRef}>
       <div className="pull-cord"></div>
-      <button className="pull-bead" role="switch" aria-checked={!dark} aria-label="Pull to toggle light"></button>
+      <button className="pull-bead" role="switch" aria-checked={!dark} aria-label="Pull to toggle light"></button><span className="pull-label">← Pull me</span>
     </div>
   </div>
 }
