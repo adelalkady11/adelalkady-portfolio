@@ -289,3 +289,4 @@ body,.nav,.panel{transition:background .6s,color .6s}
 .pull-label{position:absolute;left:38px;top:172px;font-size:13px;font-weight:600;color:#8a7a5c;white-space:nowrap;pointer-events:none}
 html[data-theme=dark] .pull-label{color:#cbbd97}
 .pull-lamp{height:380px}
+.pull-cord{transform-origin:top center}

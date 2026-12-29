@@ -56,17 +56,17 @@ function PullCord(){
   const [dark,setDark]=useState(()=>localStorage.getItem('theme')==='dark')
   const groupRef=useRef(null),lampRef=useRef(null)
   useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('theme',dark?'dark':'light')},[dark])
-  const click=()=>{try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=dark?1800:1200;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.07);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.08)}catch(e){}}
+  const click=()=>{try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const t=ctx.currentTime;const buf=ctx.createBuffer(1,ctx.sampleRate*.03,ctx.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);const src=ctx.createBufferSource();src.buffer=buf;const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=3200;f.Q.value=6;const g=ctx.createGain();g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);src.connect(f).connect(g).connect(ctx.destination);src.start();const o=ctx.createOscillator(),g2=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(2100,t);o.frequency.exponentialRampToValueAtTime(900,t+.04);g2.gain.setValueAtTime(.12,t);g2.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g2).connect(ctx.destination);o.start();o.stop(t+.06)}catch(e){}}
   const toggle=()=>{click();setDark(d=>!d)}
   useEffect(()=>{
     const group=groupRef.current,lamp=lampRef.current,bead=group.querySelector('.pull-bead')
     let startY=0,startX=0,drag=false,dy=0,dx=0,moved=false
     const down=e=>{drag=true;moved=false;startY=e.clientY;startX=e.clientX;bead.setPointerCapture(e.pointerId);gsap.killTweensOf([group,lamp])}
     const move=e=>{if(!drag)return;dy=Math.max(0,Math.min(130,e.clientY-startY));dx=Math.max(-70,Math.min(70,e.clientX-startX));if(Math.abs(dy)+Math.abs(dx)>6)moved=true
-      group.style.transform=`translate(${dx}px,${dy}px) rotate(${dx*.1}deg)`}
+      group.style.transform=`translate(${dx}px,0) rotate(${dx*.1}deg)`;const cord=group.querySelector('.pull-cord'),beadEl=group.querySelector('.pull-bead'),lab=group.querySelector('.pull-label');cord.style.transform=`scaleY(${1+dy/170})`;beadEl.style.transform=`translateY(${dy}px)`;if(lab)lab.style.transform=`translateY(${dy}px)`}
     const up=()=>{if(!drag)return;drag=false
       if(!moved||dy>44)toggle()
-      let px=dx,py=dy,vx=0,vy=0;const spring=()=>{vx+=(-px*.14-vx*.12);vy+=(-py*.14-vy*.12);px+=vx;py+=vy;group.style.transform=`translate(${px}px,${py}px) rotate(${px*.1}deg)`;if(Math.abs(px)+Math.abs(py)+Math.abs(vx)+Math.abs(vy)>.4)requestAnimationFrame(spring);else group.style.transform=''};requestAnimationFrame(spring)
+      let px=dx,py=dy,vx=0,vy=0;const cord=group.querySelector('.pull-cord'),beadEl=group.querySelector('.pull-bead'),lab=group.querySelector('.pull-label');const spring=()=>{vx+=(-px*.10-vx*.10);vy+=(-py*.16-vy*.09);px+=vx;py+=vy;group.style.transform=`translate(${px}px,0) rotate(${px*.1}deg)`;cord.style.transform=`scaleY(${Math.max(.55,1+py/170)})`;beadEl.style.transform=`translateY(${py}px)`;if(lab)lab.style.transform=`translateY(${py}px)`;if(Math.abs(px)+Math.abs(py)+Math.abs(vx)+Math.abs(vy)>.5)requestAnimationFrame(spring);else{group.style.transform='';cord.style.transform='';beadEl.style.transform='';if(lab)lab.style.transform=''}};requestAnimationFrame(spring)
       gsap.fromTo(lamp,{rotation:dx*.12},{rotation:0,duration:1.6,ease:'elastic.out(1,.22)'})
       dy=0;dx=0}
     bead.addEventListener('pointerdown',down);bead.addEventListener('pointermove',move);bead.addEventListener('pointerup',up)
