@@ -88,7 +88,7 @@ main{position:relative}
 .brands b{font-size:clamp(19px,2.4vw,30px);letter-spacing:-.03em;color:#3c3f43;transition:color .3s,transform .3s}
 .brands b:hover{color:var(--ink);transform:translateY(-3px)}
 /* work */
-.work{height:640vh;position:relative;margin-top:26px}
+.work{height:520vh;position:relative;margin-top:26px}
 .work-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:rgba(242,239,230,.9);backdrop-filter:blur(8px);perspective:1200px}
 .work-title{font-family:Sora,Inter,sans-serif;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;mix-blend-mode:difference;color:#fff;
  font-size:clamp(58px,12.5vw,240px);font-weight:650;letter-spacing:-.045em;white-space:nowrap;pointer-events:none;line-height:1}
@@ -156,7 +156,7 @@ main{position:relative}
  .hero-role{top:20%}.hero-loc{bottom:19vh}
  .callout.left{left:4vw}.callout.right{right:4vw}
  .co-tag b{font-size:13px}.seg span{display:none}.dock{gap:10px;padding:8px 10px}.tc{font-size:11px}
- .card{width:min(250px,58vw)}
+ .card{width:min(240px,54vw)}
 }
 @media(max-width:560px){
  .nav nav a:nth-child(2),.nav nav a:nth-child(3){display:none}
@@ -181,3 +181,18 @@ main{position:relative}
 .avail-1{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 .avail-2{opacity:1;pointer-events:auto;transform:translate(-50%,0);bottom:auto;top:88px;padding:11px 22px;font-size:14px}
 @media(max-width:640px){.avail{font-size:13.5px;padding:12px 20px;bottom:17vh}.avail-2{top:78px}}
+
+.ig-link{display:inline-flex;align-items:center;gap:9px}
+.ig-link svg{transition:transform .3s}
+.ig-link:hover svg{transform:scale(1.18) rotate(-6deg)}
+/* avail morph: pill -> sticky Start circle */
+.avail{bottom:auto!important;top:calc(100dvh - 13vh - 54px);width:288px;height:54px;max-height:none;justify-content:center;padding:0 26px;white-space:nowrap;overflow:hidden;
+ transition:top .95s cubic-bezier(.65,-.15,.25,1.12),width .8s cubic-bezier(.65,-.15,.25,1.12),height .8s cubic-bezier(.65,-.15,.25,1.12),border-radius .8s,padding .8s,opacity .55s,background .3s}
+.avail-full,.avail-start{transition:opacity .35s,transform .5s}
+.avail-start{position:absolute;opacity:0;transform:scale(.5)}
+.avail-2{top:98px;width:66px;height:66px;padding:0;border-radius:50%;font-size:14px}
+.avail-2 .avail-full{opacity:0;transform:scale(.6)}
+.avail-2 .avail-start{opacity:1;transform:scale(1);transition-delay:.25s}
+.avail-2 i{display:none}
+.avail:hover{transform:translate(-50%,0) scale(1.05)}
+@media(max-width:640px){.avail{top:calc(100dvh - 15vh - 50px);width:262px;height:50px;font-size:13.5px}.avail-2{top:76px;width:60px;height:60px}}
