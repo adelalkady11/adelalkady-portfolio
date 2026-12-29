@@ -341,3 +341,8 @@ html[data-theme=dark] .hero-sticky{background:#14151a}
 html[data-theme=dark] .hero-photo{filter:brightness(.72) saturate(.92)}
 html[data-theme=dark] .hero-circle{background:#8a6d14}
 .hero-photo,.hero-sticky{transition:filter .8s,background .8s}
+
+/* restore video hero scroll length (css was overwritten from photo branch) */
+.hero{height:440vh}
+.hero-sticky{position:sticky;top:0}
+.hero.hero-photo-mode{height:100vh}
