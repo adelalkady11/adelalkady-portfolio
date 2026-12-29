@@ -136,7 +136,7 @@ export default function App(){
   const canvasRef=useRef(null), heroRef=useRef(null), workRef=useRef(null)
   const [progress,setProgress]=useState(0)
   const [avail,setAvail]=useState(0) // 0 hidden, 1 bottom, 2 docked top
-  const [isMobile]=useState(()=>typeof window!=='undefined'&&matchMedia('(max-width:820px)').matches)
+  const [isMobile]=useState(()=>typeof window!=='undefined'&&matchMedia('(max-width:640px)').matches)
   const cardRefs=useRef([]),dockRef=useRef(null)
 
   useEffect(()=>{
