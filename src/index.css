@@ -212,6 +212,6 @@ main{position:relative}
 .ig-link svg{transition:transform .3s}
 .ig-link:hover svg{transform:scale(1.18) rotate(-6deg)}
 @media(max-width:640px){
- .hero-photo{object-fit:cover;object-position:center 12%;width:150%;height:72%;left:-25%;top:7%}
+ .hero-photo{object-fit:cover;object-position:center 38%;width:100%;height:112%;left:0;top:0}
  .hero-sticky{background:#989a9d}
 }
