@@ -311,3 +311,14 @@ html[data-theme=dark] .theme-btn{background:rgba(30,31,38,.7);color:#ffd873;bord
 ::view-transition-old(root){animation:none}
 ::view-transition-new(root){animation:themeReveal .75s cubic-bezier(.65,0,.25,1)}
 @keyframes themeReveal{from{clip-path:circle(0 at var(--tx,90%) var(--ty,5%))}to{clip-path:circle(150% at var(--tx,90%) var(--ty,5%))}}
+
+/* perf: kill expensive backdrop blurs on big surfaces */
+.fixed-veil{backdrop-filter:none;background:rgba(255,255,255,.55)}
+html[data-theme=dark] .fixed-veil{background:rgba(6,7,10,.86)}
+.panel{backdrop-filter:none;background:rgba(255,255,255,.88)}
+html[data-theme=dark] .panel{background:rgba(18,19,24,.92)}
+.work-stage{backdrop-filter:none;background:#f2efe6}
+html[data-theme=dark] .work-stage{background:#121318}
+.dock{backdrop-filter:none}
+.nav{backdrop-filter:blur(10px)}
+.card{will-change:transform}
