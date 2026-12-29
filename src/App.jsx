@@ -124,7 +124,7 @@ export default function App(){
       <Magnetic className="nav-cta" href="https://wa.me/201154618873" target="_blank" rel="noreferrer">WhatsApp</Magnetic>
     </header>
     <a className={`avail avail-${avail}`} href="https://wa.me/201154618873?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A7%D8%AF%D9%84%D8%8C%20%D9%83%D9%86%D8%AA%20%D8%AD%D8%A7%D8%A8%D8%A8%20%D9%86%D8%A8%D8%AF%D8%A3%20%D9%85%D8%B9%20%D8%A8%D8%B9%D8%B6%20%D8%A8%D8%B1%D9%88%D8%AC%D9%83%D8%AA%20%D8%AC%D8%AF%D9%8A%D8%AF" target="_blank" rel="noreferrer" data-cursor="">
-      <i></i>Available for new projects</a>
+      <i></i><span className="avail-full">Available for new projects</span><span className="avail-start">Start</span></a>
 
     <section className="hero" id="top" ref={heroRef}>
       <div className="hero-sticky">
