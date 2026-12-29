@@ -90,6 +90,20 @@ function Spotlight(){
   return <div className="spotlight-halo" ref={ref} aria-hidden="true"></div>
 }
 
+
+function ThemeButton(){
+  const [dark,setDark]=useState(()=>localStorage.getItem('theme')==='dark')
+  useEffect(()=>{document.documentElement.dataset.theme=dark?'dark':'light';localStorage.setItem('theme',dark?'dark':'light')},[dark])
+  const toggle=e=>{
+    const x=e.clientX,y=e.clientY
+    if(document.startViewTransition){
+      document.documentElement.style.setProperty('--tx',x+'px');document.documentElement.style.setProperty('--ty',y+'px')
+      document.startViewTransition(()=>setDark(d=>!d))
+    }else setDark(d=>!d)
+  }
+  return <button className="theme-btn" onClick={toggle} aria-label="Toggle dark mode">{dark?'☀':'☾'}</button>
+}
+
 export default function App(){
   const heroRef=useRef(null), workRef=useRef(null)
   const [progress,setProgress]=useState(0)
@@ -152,7 +166,7 @@ export default function App(){
 
 
   return <>
-    <Cursor/><PullCord/>
+    <Cursor/><ThemeButton/>
     <div className="fixed-bg"></div><div className="fixed-veil"></div>
 
     <header className="nav">

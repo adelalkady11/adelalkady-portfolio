@@ -302,3 +302,12 @@ html[data-theme=dark] .lamp-cone{opacity:1;background:radial-gradient(ellipse 62
 @keyframes lampSway{0%,100%{transform:rotate(.6deg)}50%{transform:rotate(-.6deg)}}
 html[data-theme=dark] .about,html[data-theme=dark] .panel{color:#f2efe6}
 html[data-theme=dark] p{color:rgba(242,239,230,.86)}
+
+/* lamp removed; clean theme button with circular reveal */
+.pull-lamp{display:none!important}
+.theme-btn{position:fixed;top:18px;right:22px;z-index:130;width:46px;height:46px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.65);backdrop-filter:blur(12px);font-size:20px;cursor:pointer;box-shadow:0 10px 26px rgba(20,20,25,.16);transition:transform .35s cubic-bezier(.34,1.8,.4,1),background .4s}
+.theme-btn:hover{transform:scale(1.12) rotate(18deg)}
+html[data-theme=dark] .theme-btn{background:rgba(30,31,38,.7);color:#ffd873;border-color:rgba(255,255,255,.18)}
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:themeReveal .75s cubic-bezier(.65,0,.25,1)}
+@keyframes themeReveal{from{clip-path:circle(0 at var(--tx,90%) var(--ty,5%))}to{clip-path:circle(150% at var(--tx,90%) var(--ty,5%))}}
