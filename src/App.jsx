@@ -89,8 +89,8 @@ function LampSwitch(){
       const cx=anchor.x,shadeY=anchor.y-58
       // light cone soft
       if(glow>.01){const grd=ctx.createRadialGradient(cx,anchor.y,10,cx,anchor.y+330,360)
-        grd.addColorStop(0,`rgba(255,220,150,${.85*glow})`);grd.addColorStop(.4,`rgba(255,195,100,${.42*glow})`);grd.addColorStop(.75,`rgba(255,185,90,${.14*glow})`);grd.addColorStop(1,'rgba(255,180,80,0)')
-        ctx.save();ctx.translate(cx,anchor.y);ctx.scale(.72,1.25);ctx.translate(-cx,-anchor.y);ctx.fillStyle=grd;ctx.beginPath();ctx.arc(cx,anchor.y+330,330,0,7);ctx.fill();ctx.restore()
+        grd.addColorStop(0,`rgba(255,226,165,${.9*glow})`);grd.addColorStop(.25,`rgba(255,205,120,${.55*glow})`);grd.addColorStop(.5,`rgba(255,195,105,${.30*glow})`);grd.addColorStop(.72,`rgba(255,188,95,${.15*glow})`);grd.addColorStop(.88,`rgba(255,182,88,${.05*glow})`);grd.addColorStop(1,'rgba(255,180,85,0)')
+        ctx.save();ctx.filter='blur(26px)';ctx.translate(cx,anchor.y);ctx.scale(.72,1.25);ctx.translate(-cx,-anchor.y);ctx.fillStyle=grd;ctx.beginPath();ctx.arc(cx,anchor.y+330,330,0,7);ctx.fill();ctx.restore()
         const halo=ctx.createRadialGradient(cx,anchor.y+6,2,cx,anchor.y+6,120)
         halo.addColorStop(0,`rgba(255,230,170,${.85*glow})`);halo.addColorStop(1,'rgba(255,200,100,0)')
         ctx.fillStyle=halo;ctx.beginPath();ctx.arc(cx,anchor.y+6,120,0,7);ctx.fill()}
